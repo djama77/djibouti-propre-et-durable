@@ -4,19 +4,38 @@ Plateforme numérique de signalement citoyen, de suivi des opérations d'assaini
 
 ## État du projet
 
-Le dépôt est initialisé. L'application pilote est déployée sur Vercel et utilise Supabase/PostgreSQL avec PostGIS.
+Le dépôt contient le pilote web déjà déployé sur Vercel et connecté à Supabase/PostgreSQL avec PostGIS.
 
-## Référence d'intégration
+## Référence logicielle intégrée
 
-Le projet [HackTheTrash](https://github.com/samikciku/hackthetrash) est étudié comme base de référence pour le signalement photo + GPS, la cartographie publique, la modération et le suivi des interventions. Son code doit être importé et adapté dans une branche dédiée, après vérification de l'arborescence, des dépendances, de la licence MIT et de la compatibilité avec l'architecture Supabase existante.
+Le dépôt source [HackTheTrash](https://github.com/samikciku/hackthetrash) est référencé comme **sous-module Git** dans `vendor/hackthetrash`, épinglé sur un commit précis. Il apporte une base de travail pour les signalements photo + GPS, la carte, la modération et le suivi des interventions.
+
+Pour récupérer le sous-module lors d'un clonage local :
+
+```bash
+git clone --recurse-submodules https://github.com/djama77/djibouti-propre-et-durable.git
+```
+
+La plateforme applicative du projet source se trouve dans `vendor/hackthetrash/hackthetrash/`. Le sous-module conserve le dépôt amont complet, y compris ses autres dossiers de recherche et de démonstration.
+
+## Adaptation Djibouti
+
+- Remplacer les références, données de démonstration et coordonnées de Pristina.
+- Couvrir les cinq régions de l'intérieur : Ali-Sabieh, Dikhil, Arta, Tadjourah et Obock.
+- Préserver Supabase Auth et les politiques RLS du projet cible.
+- Porter le stockage des photos vers Supabase Storage après audit.
+- Ne jamais exposer de clé service-role dans le navigateur.
+- Exiger une modération humaine avant publication des signalements.
+- Contrôler les métadonnées EXIF et la confidentialité des déclarants.
 
 ## Déploiement
 
-Application : https://djibouti-propre-et-durable.vercel.app
+Application pilote : https://djibouti-propre-et-durable.vercel.app
+
+Le sous-module source n'est pas encore configuré comme racine de déploiement Vercel. Le déploiement actuel du pilote reste indépendant.
 
 ## Principes
 
-- Couverture territoriale des cinq régions de l'intérieur : Ali-Sabieh, Dikhil, Arta, Tadjourah et Obock.
 - Protection des données personnelles et séparation des accès par rôle et territoire.
 - Aucune cible statistique n'est fixée avant l'établissement d'un diagnostic initial.
 - Les données publiques sont agrégées et ne doivent pas exposer les informations personnelles des déclarants.

@@ -1,0 +1,3 @@
+[submodule "vendor/hackthetrash"]
+	path = vendor/hackthetrash
+	url = https://github.com/samikciku/hackthetrash.git
